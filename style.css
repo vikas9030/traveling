@@ -1,0 +1,659 @@
+/* --- General Setup & Variables --- */
+
+:root {
+    /* Normal Theme (Default) */
+    --bg-color: #f4f1ea;
+    --text-color: #4a4a4a;
+    --primary-color: #d9534f;
+    --secondary-color: #f0ad4e;
+    --card-bg: #ffffff;
+    --header-bg: rgba(255, 255, 255, 0.9);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+.light-theme {
+    /* Lavender Fields */
+    --bg-color: #f8f9fa;
+    --text-color: #212529;
+    --primary-color: #9b59b6;
+    --secondary-color: #be90d4;
+    --card-bg: #ffffff;
+    --header-bg: rgba(248, 249, 250, 0.9);
+    --shadow-color: rgba(0, 0, 0, 0.075);
+}
+
+.dark-theme {
+    /* Midnight Blue & Gold */
+    --bg-color: #0a192f;
+    --text-color: #ccd6f6;
+    --primary-color: #00a693;
+    --secondary-color: #007d70;
+    --card-bg: #112240;
+    --header-bg: rgba(17, 34, 64, 0.85);
+    --shadow-color: rgba(2, 12, 27, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    line-height: 1.6;
+}
+
+
+/* --- Header & Navigation --- */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: var(--header-bg);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px var(--shadow-color);
+    transition: background-color 0.3s ease, padding 0.3s ease;
+}
+
+header.scrolled .navbar {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    transition: padding 0.3s ease;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+    transition: padding 0.3s ease;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-logo img {
+    height: 32px;
+    width: 32px;
+    border-radius: 50%;
+    /* Makes the placeholder image circular */
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-link {
+    position: relative;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding-bottom: 5px;
+}
+
+.nav-link:hover {
+    color: var(--primary-color);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--primary-color);
+    transform-origin: bottom center;
+    transition: transform 0.25s ease-out;
+}
+
+.nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom center;
+}
+
+.theme-switcher {
+    position: relative;
+    display: inline-block;
+}
+
+.theme-btn {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--primary-color);
+    background-color: transparent;
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.theme-btn:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.arrow-down {
+    border: solid;
+    border-width: 0 2px 2px 0;
+    display: inline-block;
+    padding: 3px;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+}
+
+.theme-dropdown-content {
+    display: block;
+    /* Keep block for layout, control visibility with opacity/pointer-events */
+    position: absolute;
+    background-color: var(--card-bg);
+    min-width: 100px;
+    box-shadow: 0px 8px 16px 0px var(--shadow-color);
+    z-index: 1;
+    border-radius: 5px;
+    right: 0;
+    /* Align to the right of the toggle button */
+    margin-top: 0.5rem;
+    opacity: 0;
+    /* Start hidden */
+    transform: translateY(-10px);
+    /* Start slightly above */
+    pointer-events: none;
+    /* Prevent interaction when hidden */
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    /* Smooth transition */
+}
+
+.theme-dropdown-content a {
+    color: var(--text-color);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-dropdown-content a:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-radius: 5px;
+    /* Apply to individual items for rounded corners on hover */
+}
+
+.theme-dropdown-content.show {
+    display: block;
+    opacity: 1;
+    /* Fully visible */
+    transform: translateY(0);
+    /* Slide into place */
+    pointer-events: auto;
+    /* Allow interaction when visible */
+}
+
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--text-color);
+    transition: all 0.3s ease-in-out;
+}
+
+
+/* --- Hero Section --- */
+
+.hero-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+.hero-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+    transform: scale(1.1);
+}
+
+.slide.active {
+    opacity: 1;
+    animation: kenBurns 10s linear infinite;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+}
+
+@keyframes kenBurns {
+    0% {
+        transform: scale(1.1) translate(0, 0);
+    }
+    100% {
+        transform: scale(1.2) translate(-5%, 5%);
+    }
+}
+
+
+/* --- Content Sections --- */
+
+.content-section {
+    padding: 6rem 5% 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.content-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--primary-color);
+}
+
+
+/* --- Destinations Section --- */
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.destination-card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px var(--shadow-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h3 {
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.destination-card:hover img {
+    transform: scale(1.1);
+}
+
+
+/* --- About & Contact Section --- */
+
+
+/* Override the default section animation for the about section container */
+
+#about.content-section {
+    opacity: 1;
+    transform: none;
+}
+
+.about-container {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    margin: 0 auto;
+    max-width: 1000px;
+}
+
+.about-image {
+    flex: 1;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out 0.4s, transform 0.6s ease-out 0.4s;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px var(--shadow-color);
+    display: block;
+}
+
+.about-content {
+    flex: 1;
+    position: relative;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out 0.6s, transform 0.6s ease-out 0.6s;
+}
+
+.about-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+
+/* Add the reveal panel */
+
+.about-image::after,
+.about-content::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--secondary-color);
+    transform: scaleY(1);
+    transform-origin: bottom;
+    transition: transform 0.6s ease-out;
+    border-radius: 10px;
+}
+
+
+/* Trigger animations when the section becomes visible */
+
+#about.content-section.visible .about-image {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+#about.content-section.visible .about-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+#about.content-section.visible .about-image::after,
+#about.content-section.visible .about-content::after {
+    transform: scaleY(0);
+    transform-origin: top;
+}
+
+
+/* Override default animation for contact section */
+
+#contact.content-section {
+    opacity: 1;
+    transform: none;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    margin: 0 auto;
+    gap: 1rem;
+}
+
+
+/* Staggered animation for form elements */
+
+#contact .section-title,
+#contact .contact-form>* {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-family: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+/* Trigger staggered animation when section is visible */
+
+#contact.visible .section-title {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.1s;
+}
+
+#contact.visible .contact-form input:nth-of-type(1) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.2s;
+}
+
+#contact.visible .contact-form input:nth-of-type(2) {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.3s;
+}
+
+#contact.visible .contact-form textarea {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.4s;
+}
+
+#contact.visible .btn {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 0.5s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px var(--primary-color);
+}
+
+.btn {
+    padding: 1rem;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--secondary-color);
+}
+
+
+/* --- Footer --- */
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--card-bg);
+    margin-top: 2rem;
+}
+
+
+/* --- Responsive Design --- */
+
+
+/* For very large screens */
+
+@media (min-width: 1600px) {
+    .navbar,
+    .content-section {
+        max-width: 1400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        position: fixed;
+        left: -100%;
+        top: 5rem;
+        flex-direction: column;
+        background-color: var(--header-bg);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+    }
+    .nav-menu.active {
+        left: 0;
+    }
+    .nav-controls {
+        gap: 1.5rem;
+        /* Adjust gap for mobile header */
+    }
+    .nav-menu {
+        display: none;
+        /* Hide the nav menu links from the header */
+    }
+    .hamburger {
+        display: block;
+    }
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+    /* This is the slide-out menu, which we now need to re-introduce */
+    .nav-menu.mobile-active {
+        display: flex;
+        /* Make it visible */
+        position: fixed;
+        left: 0;
+        top: 5rem;
+        /* Position below header */
+        flex-direction: column;
+        background-color: var(--header-bg);
+        width: 100%;
+        text-align: center;
+        padding: 2rem 0;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+    }
+    .about-container {
+        flex-direction: column;
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .hero-content p {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* Re-add nav-item margin for mobile menu */
+
+@media (max-width: 768px) {
+    .nav-menu.mobile-active .nav-item {
+        margin: 1.5rem 0;
+    }
+}
+
+
+/* For smaller mobile devices */
+
+@media (max-width: 480px) {
+    .content-section {
+        padding: 4rem 5% 2rem;
+    }
+    .section-title {
+        font-size: 2rem;
+        margin-bottom: 2rem;
+    }
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+}
